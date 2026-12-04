@@ -23,9 +23,9 @@ export function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const origin = req.headers.get("origin");
-    const requestOrigin = new URL(req.nextUrl.origin);
-    requestOrigin.host = req.headers.get("host") ?? requestOrigin.host;
-    if (origin && origin !== requestOrigin.origin)
+    const host = req.headers.get("host") ?? req.nextUrl.host;
+    const requestOrigin = new URL(`${req.nextUrl.protocol}//${host}`).origin;
+    if (origin && origin !== requestOrigin)
       throw new DemoError("Asal permintaan tidak sesuai.", 403);
     if (Number(req.headers.get("content-length")) > maxFileSize + 64000)
       throw new DemoError("Lampiran melebihi 5 MB.", 422, "file");

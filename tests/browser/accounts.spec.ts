@@ -6,6 +6,27 @@ async function login(page: Page, email: string, password: string) {
   await page.getByRole("button", { name: "Masuk", exact: true }).click();
 }
 
+test("masuk melalui domain HTTPS yang diteruskan proxy ke port internal", async ({ request }) => {
+  const host = "praktik.example.test";
+  const headers = { host, "x-forwarded-proto": "https" };
+  const guest = await request.get("/api/mock", { headers });
+  expect(guest.status()).toBe(200);
+  const cookie = guest.headers()["set-cookie"];
+  expect(cookie).toMatch(/;\s*Secure\b/i);
+
+  const session = await request.post("/api/mock", {
+    headers: {
+      ...headers,
+      origin: `https://${host}`,
+      cookie: cookie.split(";")[0],
+      "x-demo-user": "guest",
+    },
+    data: { type: "switchDemo", account: "admin" },
+  });
+  expect(session.status()).toBe(200);
+  expect(await session.json()).toMatchObject({ view: { user: { role: "admin" } } });
+});
+
 test("pendaftaran dari kunjungan pertama, persetujuan, ubah kontak, dan masuk kembali", async ({
   page,
 }) => {

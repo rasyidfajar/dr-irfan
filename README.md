@@ -25,6 +25,12 @@ Route handler `/api/mock` menyimpan ruang simulasi terpisah untuk setiap cookie 
 
 Frontend dapat dijalankan sendiri. Autentikasi produksi, transaksi bank, tanda tangan elektronik, kurir, dan SATUSEHAT memerlukan implementasi lanjutan di Laravel. Gunakan data dan berkas sintetis.
 
+## Deploy di Coolify
+
+Tambahkan aplikasi dari repo `rasyidfajar/dr-irfan`, branch `main`. Pilih build pack **Dockerfile**, Base Directory `/`, Dockerfile Location `/Dockerfile`, dan Ports Exposes `3000`. Pasang domain HTTPS. Image sudah memeriksa `GET /login`, jadi biarkan opsi Healthcheck di dashboard nonaktif untuk memakai pemeriksaan bawaan. [Panduan Dockerfile Coolify](https://coolify.io/docs/applications/builds/dockerfile)
+
+Gunakan satu replika untuk portal mock. Data demo tersimpan di memori proses dan kembali ke kondisi awal saat kontainer diganti. Mode ini dapat dijalankan tanpa environment tambahan atau volume.
+
 ## Pemeriksaan
 
 ```sh
